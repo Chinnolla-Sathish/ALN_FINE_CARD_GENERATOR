@@ -20,19 +20,23 @@ body{
     background:#eef5ef;
     display:flex;
     justify-content:center;
-    align-items:center;
+    align-items:flex-start;
     gap:40px;
     padding:30px;
     flex-wrap:wrap;
 }
 
-/* FORM */
 .form-panel{
-    width:340px;
+    width:350px;
     background:#fff;
     padding:22px;
     border-radius:18px;
     box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.form-panel h2{
+    margin-bottom:15px;
+    color:#1b5e20;
 }
 
 .input-group{
@@ -54,58 +58,68 @@ body{
     border:1px solid #ddd;
 }
 
-/* CARD */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#1b5e20;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#2e7d32;
+}
+
 .fine-card{
     position:relative;
-    width:420px;
-    height:340px;
+    width:450px;
+    min-height:350px;
     background:#fff;
     border-radius:20px;
     overflow:hidden;
     box-shadow:0 18px 45px rgba(0,0,0,.12);
 }
 
-/* HEADER */
 .card-header{
     background:linear-gradient(135deg,#1b5e20,#43a047);
     color:#fff;
-    padding:14px 18px;
+    padding:16px;
 }
 
 .card-header h1{
-    font-size:18px;
+    font-size:22px;
 }
 
 .company{
-    font-size:11px;
-    opacity:.9;
-    margin-top:2px;
+    font-size:12px;
+    margin-top:4px;
 }
 
 .subtitle{
-    font-size:10px;
-    opacity:.8;
+    font-size:11px;
+    opacity:.85;
 }
 
-/* CONTENT */
 .card-content{
     display:flex;
     gap:14px;
     padding:14px;
 }
 
-/* PHOTO */
 .photo-box{
-    width:110px;
-    height:140px;
-    border-radius:14px;
+    width:120px;
+    height:150px;
+    border-radius:12px;
     overflow:hidden;
     border:2px dashed #81c784;
-    background:#f5f5f5;
     display:flex;
     justify-content:center;
     align-items:center;
-    flex-shrink:0;
+    background:#f7f7f7;
 }
 
 .photo-box img{
@@ -116,30 +130,24 @@ body{
 }
 
 .photo-box span{
-    font-size:11px;
     color:#888;
+    font-size:12px;
 }
 
-/* DETAILS */
 .details{
     flex:1;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
 }
 
 .detail{
-    display:flex;
-    align-items:center;
-    gap:10px;
+    margin-bottom:10px;
 }
 
 .detail label{
-    min-width:70px;
+    display:block;
     font-size:10px;
-    font-weight:700;
     color:#1b5e20;
-    text-transform:uppercase;
+    font-weight:bold;
+    margin-bottom:2px;
 }
 
 .detail span{
@@ -147,199 +155,251 @@ body{
     font-weight:600;
 }
 
-/* FOOTER */
 .card-footer{
-    position:absolute;
-    bottom:0;
-    left:0;
-    width:100%;
     text-align:center;
-    font-size:10px;
-    padding:8px 0;
-    background:#fff;
+    padding:10px;
     border-top:1px solid #eee;
+    font-size:11px;
     color:#666;
-    font-weight:600;
+}
+
+.badge{
+    display:inline-block;
+    background:#d32f2f;
+    color:#fff;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:11px;
+    margin-top:6px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- FORM -->
 <div class="form-panel">
 
-    <div class="input-group">
-        <label>Photo</label>
-        <input type="file" id="photoInput">
-    </div>
+<h2>Fine Card Generator</h2>
 
-    <div class="input-group">
-        <label>ID</label>
-        <input type="text" id="idInput">
-    </div>
-
-    <div class="input-group">
-        <label>Name</label>
-        <input type="text" id="nameInput">
-    </div>
-     <div class="input-group">
-        <label>Designation</label>
-        <input type="text" id="designationInput">
-    </div>
-
-    <div class="input-group">
-        <label>Fine</label>
-        <input type="number" id="amountInput">
-    </div>
-
-    <!-- DROPDOWN REASON -->
-    <div class="input-group">
-        <label>Reason</label>
-        <select id="reasonSelect">
-            <option value="Traffic Violation">Traffic Violation</option>
-            <option value="PPE Violation">PPE Violation</option>
-               <option value="Arguing With Foreman">Arguing With Foreman</option>
-            <option value="Custom">Custom</option>
-        </select>
-    </div>
-
-    <!-- CUSTOM REASON -->
-    <div class="input-group" id="customReasonBox" style="display:none;">
-        <label>Custom Reason</label>
-        <input type="text" id="customReasonInput">
-    </div>
-
-    <div class="input-group">
-        <label>Date</label>
-        <input type="date" id="dateInput">
-    </div>
-    <div class="input-group">
-        <label>Location</label>
-        <input type="text" id="locationInput">
-    </div>
-    <button onclick="downloadCard()">Download Card</button>
+<div class="input-group">
+<label>Photo</label>
+<input type="file" id="photoInput" accept="image/*">
 </div>
 
-<!-- CARD -->
+<div class="input-group">
+<label>Employee ID</label>
+<input type="text" id="idInput">
+</div>
+
+<div class="input-group">
+<label>Employee Name</label>
+<input type="text" id="nameInput">
+</div>
+
+<div class="input-group">
+<label>Designation</label>
+<input type="text" id="designationInput">
+</div>
+
+<div class="input-group">
+<label>Fine Amount (AED)</label>
+<input type="number" id="amountInput">
+</div>
+
+<div class="input-group">
+<label>Reason</label>
+<select id="reasonSelect">
+<option value="Traffic Violation">Traffic Violation</option>
+<option value="PPE Violation">PPE Violation</option>
+<option value="Arguing With Foreman">Arguing With Foreman</option>
+<option value="Site Safety Violation">Site Safety Violation</option>
+<option value="Unauthorized Entry">Unauthorized Entry</option>
+<option value="Custom">Custom</option>
+</select>
+</div>
+
+<div class="input-group" id="customReasonBox" style="display:none;">
+<label>Custom Reason</label>
+<input type="text" id="customReasonInput">
+</div>
+
+<div class="input-group">
+<label>Date</label>
+<input type="date" id="dateInput">
+</div>
+
+<div class="input-group">
+<label>Location</label>
+<input type="text" id="locationInput">
+</div>
+
+<button onclick="downloadCard()">Download Fine Card</button>
+
+</div>
+
 <div class="fine-card" id="fineCard">
 
-    <div class="card-header">
-        <h1>FINE NOTICE</h1>
-        <div class="company">Al Nuaimi Ready Mix Concrete LLC OPC</div>
-        <div class="subtitle">Official Violation Record</div>
-    </div>
+<div class="card-header">
+<h1>FINE NOTICE</h1>
+<div class="company">Al Nuaimi Ready Mix Concrete LLC OPC</div>
+<div class="subtitle">Official Violation Record</div>
+<div class="badge">Violation Notice</div>
+</div>
 
-    <div class="card-content">
+<div class="card-content">
 
-        <div class="photo-box">
-            <img id="previewImage">
-            <span id="photoText">PHOTO</span>
-        </div>
+<div class="photo-box">
+<img id="previewImage">
+<span id="photoText">PHOTO</span>
+</div>
 
-        <div class="details">
+<div class="details">
 
-            <div class="detail">
-                <label>EMPLOYEE ID:</label>
-                <span id="cardId">-</span>
-            </div>
+<div class="detail">
+<label>EMPLOYEE ID</label>
+<span id="cardId">-</span>
+</div>
 
-            <div class="detail">
-                <label>EMPLOYEE NAME:</label>
-                <span id="cardName">-</span>
-            </div>
-            <div class="detail">
-                <label>DESIGNATION:</label>
-                <span id="cardDesignation">-</span>
-            </div>
+<div class="detail">
+<label>EMPLOYEE NAME</label>
+<span id="cardName">-</span>
+</div>
 
-            <div class="detail">
-                <label>FINE:</label>
-                <span id="cardAmount">- AED</span>
-            </div>
+<div class="detail">
+<label>DESIGNATION</label>
+<span id="cardDesignation">-</span>
+</div>
 
-            <div class="detail">
-                <label>REASON:</label>
-                <span id="cardReason">-</span>
-            </div>
+<div class="detail">
+<label>FINE AMOUNT</label>
+<span id="cardAmount">- AED</span>
+</div>
 
-            <div class="detail">
-                <label>DATE:</label>
-                <span id="cardDate">-</span>
-            </div>
-            <div class="detail">
-                <label>LOCATION:</label>
-                <span id="cardLocation">-</span>
-            </div>
+<div class="detail">
+<label>REASON</label>
+<span id="cardReason">-</span>
+</div>
 
-        </div>
+<div class="detail">
+<label>DATE</label>
+<span id="cardDate">-</span>
+</div>
 
-    </div>
+<div class="detail">
+<label>LOCATION</label>
+<span id="cardLocation">-</span>
+</div>
 
-    <div class="card-footer">
-        © 2026 Sathish Chinnolla
-    </div>
+</div>
+</div>
+
+<div class="card-footer">
+© 2026 Sathish Chinnolla | Fine Notice Generator
+</div>
+
 </div>
 
 <script>
 
-/* LIVE FIELDS */
-idInput.oninput = e => cardId.textContent = e.target.value || "-";
-nameInput.oninput = e => cardName.textContent = e.target.value || "-";
-designationInput.oninput = e => cardDesignation.textContent = e.target.value || "-";
-locationInput.oninput = e => cardLocation.textContent = e.target.value || "-";
-amountInput.oninput = e => cardAmount.textContent = e.target.value ? e.target.value + " AED" : "- AED";
+const idInput=document.getElementById("idInput");
+const nameInput=document.getElementById("nameInput");
+const designationInput=document.getElementById("designationInput");
+const amountInput=document.getElementById("amountInput");
+const locationInput=document.getElementById("locationInput");
+const dateInput=document.getElementById("dateInput");
+const photoInput=document.getElementById("photoInput");
 
-/* REASON DROPDOWN LOGIC */
-reasonSelect.onchange = e => {
-    if(e.target.value === "Custom"){
-        customReasonBox.style.display = "block";
-        cardReason.textContent = "-";
-    }else{
-        customReasonBox.style.display = "none";
-        cardReason.textContent = e.target.value;
-    }
+const cardId=document.getElementById("cardId");
+const cardName=document.getElementById("cardName");
+const cardDesignation=document.getElementById("cardDesignation");
+const cardAmount=document.getElementById("cardAmount");
+const cardLocation=document.getElementById("cardLocation");
+const cardDate=document.getElementById("cardDate");
+const cardReason=document.getElementById("cardReason");
+
+const reasonSelect=document.getElementById("reasonSelect");
+const customReasonBox=document.getElementById("customReasonBox");
+const customReasonInput=document.getElementById("customReasonInput");
+
+const previewImage=document.getElementById("previewImage");
+const photoText=document.getElementById("photoText");
+
+idInput.addEventListener("input",()=>{
+cardId.textContent=idInput.value||"-";
+});
+
+nameInput.addEventListener("input",()=>{
+cardName.textContent=nameInput.value||"-";
+});
+
+designationInput.addEventListener("input",()=>{
+cardDesignation.textContent=designationInput.value||"-";
+});
+
+amountInput.addEventListener("input",()=>{
+cardAmount.textContent=amountInput.value
+? amountInput.value+" AED"
+: "- AED";
+});
+
+locationInput.addEventListener("input",()=>{
+cardLocation.textContent=locationInput.value||"-";
+});
+
+dateInput.addEventListener("change",()=>{
+cardDate.textContent=dateInput.value
+? new Date(dateInput.value).toLocaleDateString("en-GB")
+: "-";
+});
+
+reasonSelect.addEventListener("change",()=>{
+
+if(reasonSelect.value==="Custom"){
+customReasonBox.style.display="block";
+cardReason.textContent="-";
+}else{
+customReasonBox.style.display="none";
+cardReason.textContent=reasonSelect.value;
+}
+
+});
+
+customReasonInput.addEventListener("input",()=>{
+cardReason.textContent=customReasonInput.value||"-";
+});
+
+photoInput.addEventListener("change",(e)=>{
+
+const file=e.target.files[0];
+if(!file) return;
+
+const reader=new FileReader();
+
+reader.onload=function(event){
+previewImage.src=event.target.result;
+previewImage.style.display="block";
+photoText.style.display="none";
 };
 
-customReasonInput.oninput = e => {
-    cardReason.textContent = e.target.value || "-";
-};
+reader.readAsDataURL(file);
 
-/* DATE */
-dateInput.onchange = e => {
-    cardDate.textContent = e.target.value
-        ? new Date(e.target.value).toLocaleDateString("en-GB")
-        : "-";
-};
+});
 
-/* PHOTO */
-photoInput.onchange = e => {
-    const file = e.target.files[0];
-    if(!file) return;
-
-    const reader = new FileReader();
-    reader.onload = ev => {
-        previewImage.src = ev.target.result;
-        previewImage.style.display = "block";
-        photoText.style.display = "none";
-    };
-    reader.readAsDataURL(file);
-};
-
-/* DOWNLOAD */
 function downloadCard(){
-    html2canvas(fineCard,{
-        width:420,
-        height:340,
-        scale:4,
-        backgroundColor:"#fff",
-        useCORS:true
-    }).then(canvas=>{
-        const a = document.createElement("a");
-        a.download = "fine-card.png";
-        a.href = canvas.toDataURL("image/png");
-        a.click();
-    });
+
+html2canvas(document.getElementById("fineCard"),{
+scale:4,
+backgroundColor:"#ffffff",
+useCORS:true
+}).then(canvas=>{
+
+const link=document.createElement("a");
+link.download="fine-card.png";
+link.href=canvas.toDataURL("image/png");
+link.click();
+
+});
+
 }
 
 </script>
